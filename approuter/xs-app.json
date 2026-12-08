@@ -1,7 +1,8 @@
 {
   "authenticationMethod": "route",
   "logout": {
-    "logoutEndpoint": "/#/login"
+    "logoutEndpoint": "/logout",
+    "logoutPage": "/index.html"
   },
   "sessionTimeout": 60,
   "routes": [
@@ -12,7 +13,7 @@
       "csrfProtection": false
     },
     {
-      "source": "^.*\\.(?:html|xml|js|png|svg|json|properties|css|woff|woff2|ttf)$",
+      "source": "^[^?]*\\.(?:html|xml|js|png|svg|json|properties|css|woff|woff2|ttf)(?:\\?.*)?$",
       "destination": "token-destination",
       "authenticationType": "none",
       "csrfProtection": false
@@ -52,7 +53,7 @@
       "csrfProtection": false
     },
     {
-      "source": "^/",
+      "source": "^/(?!logout(?:$|\\?))",
       "target": "/",
       "destination": "token-destination",
       "authenticationType": "xsuaa",
